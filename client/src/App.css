@@ -1,0 +1,85 @@
+.App {
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 2rem;
+  padding: 1rem;
+  transition: margin-left 600ms ease;
+  max-width: calc(100vw - 2.2rem);
+}
+
+/* Adjust main content when navbar expands on hover */
+@media only screen and (min-width: 600px) {
+  .navbar:hover ~ .main-content {
+    margin-left: 8.5rem;
+    max-width: calc(100vw - 8.5rem);
+  }
+}
+
+/* Mobile adjustments */
+@media only screen and (max-width: 600px) {
+  .app-layout {
+    flex-direction: column;
+    padding-top: 0;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    margin-bottom: 5rem;
+    padding: 1rem;
+  }
+}
+
+/* Ensure floating buttons don't interfere with navbar */
+.floating-buttons {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floating-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.floating-button:hover {
+  transform: scale(1.1);
+}
+
+.floating-button.upload {
+  background: #007bff;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.floating-button.list {
+  background: #28a745;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Adjust floating buttons position when navbar is expanded */
+@media only screen and (min-width: 600px) {
+  .navbar:hover ~ .App .floating-buttons {
+    left: 140px;
+  }
+}

@@ -1,0 +1,30 @@
+SOLAR QUOTATION
+
+Quotation No: SQ-2025-TEST-001
+Date: 13/01/2025
+
+TO:
+Amit Sharma
+Phone: +91 9876543210
+Email: amit.sharma@email.com
+Address: 456 Solar Street, Green Colony, Delhi 110001
+
+FROM:
+Adroit Solar Solutions
+
+System Specifications:
+Solar System Capacity: 7 kW
+Panel Type: Monocrystalline
+Number of Panels: 14
+Inverter: 7kW String Inverter
+
+Equipment Details:
+Solar Panels 540W Mono - Qty: 14 - Rate: ₹15,000 - Amount: ₹210,000
+String Inverter 7kW - Qty: 1 - Rate: ₹55,000 - Amount: ₹55,000
+Mounting Structure - Qty: 1 - Rate: ₹35,000 - Amount: ₹35,000
+DC/AC Cables - Qty: 1 - Rate: ₹20,000 - Amount: ₹20,000
+Installation - Qty: 1 - Rate: ₹40,000 - Amount: ₹40,000
+
+Sub Total: ₹360,000
+GST 18%: ₹64,800
+Grand Total: ₹424,800

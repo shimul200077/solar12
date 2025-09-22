@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accountill API Documentation</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            background: #ecf0f1;
+            padding: 10px 15px;
+            border-left: 4px solid #3498db;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .patch { background: #ffc107; color: black; }
+        .delete { background: #dc3545; color: white; }
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #e9ecef;
+            padding: 8px;
+            border-radius: 3px;
+            margin: 10px 0;
+        }
+        pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        code {
+            background: #f1f3f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Accountill API Documentation</h1>
+        
+        <div class="note">
+            <strong>Base URL:</strong> <code>http://localhost:5000</code>
+        </div>
+
+        <h2>1. Authentication Endpoints (/users)</h2>
+
+        <div class="endpoint">
+            <h3>POST /users/signin - User Login</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/users/signin</div>
+            <div><span class="method post">POST</span> User Login</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "email": "user@example.com",
+  "password": "password123"
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "result": {
+    "email": "user@example.com",
+    "name": "User Name",
+    "_id": "user_id"
+  },
+  "userProfile": {...},
+  "token": "jwt_token_here"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /users/signup - User Registration</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/users/signup</div>
+            <div><span class="method post">POST</span> User Registration</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "email": "user@example.com",
+  "password": "password123",
+  "confirmPassword": "password123",
+  "firstName": "John",
+  "lastName": "Doe",
+  "bio": "Optional bio"
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "result": {
+    "email": "user@example.com",
+    "name": "John Doe",
+    "_id": "user_id"
+  },
+  "userProfile": null,
+  "token": "jwt_token_here"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /users/forgot - Forgot Password</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/users/forgot</div>
+            <div><span class="method post">POST</span> Forgot Password</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "email": "user@example.com"
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "message": "check your email"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /users/reset - Reset Password</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/users/reset</div>
+            <div><span class="method post">POST</span> Reset Password</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "password": "newpassword123",
+  "token": "reset_token_from_email"
+}</pre>
+            <p><strong>Response:</strong></p>
+            <pre>{
+  "message": "password updated success"
+}</pre>
+        </div>
+
+        <h2>2. Invoice Endpoints (/invoices)</h2>
+
+        <div class="endpoint">
+            <h3>GET /invoices - Get All Invoices for User</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices</div>
+            <div><span class="method get">GET</span> Get All Invoices</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>GET /invoices/:id - Get Specific Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices/123</div>
+            <div><span class="method get">GET</span> Get Specific Invoice</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /invoices - Create New Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices</div>
+            <div><span class="method post">POST</span> Create New Invoice</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "clientId": "client_id",
+  "items": [
+    {
+      "description": "Service description",
+      "quantity": 1,
+      "rate": 100,
+      "amount": 100
+    }
+  ],
+  "subtotal": 100,
+  "tax": 10,
+  "total": 110,
+  "dueDate": "2024-01-15",
+  "status": "pending"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>PATCH /invoices/:id - Update Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices/123</div>
+            <div><span class="method patch">PATCH</span> Update Invoice</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "status": "paid",
+  "total": 120
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>DELETE /invoices/:id - Delete Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices/123</div>
+            <div><span class="method delete">DELETE</span> Delete Invoice</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>GET /invoices/count - Get Invoice Count</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/invoices/count</div>
+            <div><span class="method get">GET</span> Get Invoice Count</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <h2>3. Client Endpoints (/clients)</h2>
+
+        <div class="endpoint">
+            <h3>GET /clients - Get All Clients</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/clients</div>
+            <div><span class="method get">GET</span> Get All Clients</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>GET /clients/user - Get Clients by User</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/clients/user</div>
+            <div><span class="method get">GET</span> Get Clients by User</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /clients - Create New Client</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/clients</div>
+            <div><span class="method post">POST</span> Create New Client</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "name": "Client Name",
+  "email": "client@example.com",
+  "phone": "1234567890",
+  "address": "Client Address",
+  "city": "City",
+  "state": "State",
+  "zipCode": "12345"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>PATCH /clients/:id - Update Client</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/clients/123</div>
+            <div><span class="method patch">PATCH</span> Update Client</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "name": "Updated Client Name",
+  "email": "updated@example.com"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>DELETE /clients/:id - Delete Client</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/clients/123</div>
+            <div><span class="method delete">DELETE</span> Delete Client</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <h2>4. Profile Endpoints (/profiles)</h2>
+
+        <div class="endpoint">
+            <h3>GET /profiles - Get Profiles by User</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/profiles</div>
+            <div><span class="method get">GET</span> Get Profiles by User</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>GET /profiles/:id - Get Specific Profile</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/profiles/123</div>
+            <div><span class="method get">GET</span> Get Specific Profile</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /profiles - Create Profile</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/profiles</div>
+            <div><span class="method post">POST</span> Create Profile</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "businessName": "My Business",
+  "email": "business@example.com",
+  "phone": "1234567890",
+  "address": "Business Address",
+  "city": "City",
+  "state": "State",
+  "zipCode": "12345",
+  "website": "https://mybusiness.com"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>PATCH /profiles/:id - Update Profile</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/profiles/123</div>
+            <div><span class="method patch">PATCH</span> Update Profile</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "businessName": "Updated Business Name",
+  "email": "updated@example.com"
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>DELETE /profiles/:id - Delete Profile</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/profiles/123</div>
+            <div><span class="method delete">DELETE</span> Delete Profile</div>
+            <p><strong>Headers:</strong></p>
+            <ul>
+                <li><code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><code>Content-Type: application/json</code></li>
+            </ul>
+        </div>
+
+        <h2>5. PDF/Email Endpoints</h2>
+
+        <div class="endpoint">
+            <h3>POST /send-pdf - Send PDF Invoice via Email</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/send-pdf</div>
+            <div><span class="method post">POST</span> Send PDF Invoice via Email</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong></p>
+            <pre>{
+  "email": "recipient@example.com",
+  "company": {
+    "businessName": "My Business",
+    "email": "business@example.com",
+    "name": "Business Name"
+  }
+}</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>POST /create-pdf - Create PDF Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/create-pdf</div>
+            <div><span class="method post">POST</span> Create PDF Invoice</div>
+            <p><strong>Headers:</strong> <code>Content-Type: application/json</code></p>
+            <p><strong>Body:</strong> (Invoice data)</p>
+        </div>
+
+        <div class="endpoint">
+            <h3>GET /fetch-pdf - Download PDF Invoice</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/fetch-pdf</div>
+            <div><span class="method get">GET</span> Download PDF Invoice</div>
+            <p><strong>Response:</strong> PDF file download</p>
+        </div>
+
+        <h2>6. Server Status</h2>
+
+        <div class="endpoint">
+            <h3>GET / - Server Status Check</h3>
+            <div class="url"><strong>URL:</strong> http://localhost:5000/</div>
+            <div><span class="method get">GET</span> Server Status Check</div>
+            <p><strong>Response:</strong></p>
+            <pre>SERVER IS RUNNING</pre>
+        </div>
+
+        <h2>Authentication Notes</h2>
+        <div class="note">
+            <ul>
+                <li><strong>JWT Token:</strong> Required for all endpoints except authentication endpoints</li>
+                <li><strong>Token Expiry:</strong> 1 hour</li>
+                <li><strong>Header Format:</strong> <code>Authorization: Bearer &lt;jwt_token&gt;</code></li>
+                <li><strong>Content-Type:</strong> <code>application/json</code> for all POST/PATCH requests</li>
+            </ul>
+        </div>
+
+        <h2>Error Responses</h2>
+
+        <div class="error">
+            <h3>400 Bad Request</h3>
+            <pre>{
+  "message": "Invalid credentials"
+}</pre>
+        </div>
+
+        <div class="error">
+            <h3>401 Unauthorized</h3>
+            <pre>{
+  "message": "Unauthorized"
+}</pre>
+        </div>
+
+        <div class="error">
+            <h3>404 Not Found</h3>
+            <pre>{
+  "message": "User doesn't exist"
+}</pre>
+        </div>
+
+        <div class="error">
+            <h3>500 Internal Server Error</h3>
+            <pre>{
+  "message": "Something went wrong"
+}</pre>
+        </div>
+
+        <h2>Postman Collection Setup</h2>
+        <div class="success">
+            <h3>1. Environment Variables:</h3>
+            <ul>
+                <li><code>base_url</code>: <code>http://localhost:5000</code></li>
+                <li><code>jwt_token</code>: (set after login)</li>
+            </ul>
+
+            <h3>2. Pre-request Script for Token:</h3>
+            <pre>// Set token from previous login response
+pm.environment.set("jwt_token", "your_token_here");</pre>
+
+            <h3>3. Authorization Setup:</h3>
+            <ul>
+                <li>Type: Bearer Token</li>
+                <li>Token: <code>{{jwt_token}}</code></li>
+            </ul>
+        </div>
+
+        <h2>Testing Flow</h2>
+        <div class="note">
+            <ol>
+                <li><strong>Signup/Signin</strong> → Get JWT token</li>
+                <li><strong>Set token in environment</strong> → Use for all other requests</li>
+                <li><strong>Test CRUD operations</strong> → Create, Read, Update, Delete</li>
+                <li><strong>Test PDF generation</strong> → Create and send invoices</li>
+            </ol>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #3498db;">
+            <p><em>Generated for Accountill Application</em></p>
+        </div>
+    </div>
+</body>
+</html>
